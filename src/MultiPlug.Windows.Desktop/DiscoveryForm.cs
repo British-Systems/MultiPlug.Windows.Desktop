@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Diagnostics;
 using System.Drawing;
+using System.Threading.Tasks;
 using System.Windows.Forms;
 using MultiPlug.Windows.Desktop.Models;
 using MultiPlug.Windows.Desktop.Properties;
@@ -81,8 +82,11 @@ namespace MultiPlug.Windows.Desktop
 
         private void OnRefreshTimerElapsed(object sender, System.Timers.ElapsedEventArgs e)
         {
-            m_DiscoveryService.Stop();
+            DiscoveryOneHit();
+        }
 
+        private void DiscoveryOneHit()
+        {
             BeginInvoke((MethodInvoker)delegate
             {
                 m_DataGridModel.Devices.Clear();
@@ -94,6 +98,7 @@ namespace MultiPlug.Windows.Desktop
             });
 
             m_DiscoveryService.Start();
+            Task.Delay(5000).ContinueWith(t => m_DiscoveryService.Stop());        
         }
 
         protected override void SetVisibleCore(bool value)
@@ -274,7 +279,7 @@ namespace MultiPlug.Windows.Desktop
                 m_DataGridModel.Devices.Clear();
 
                 ShowInTaskbar = true;
-                m_DiscoveryService.Start();
+                DiscoveryOneHit();
                 m_RefreshTimer.Start();
             });
 

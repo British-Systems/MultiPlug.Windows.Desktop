@@ -30,6 +30,12 @@ namespace MultiPlug.Windows.Desktop
 
             Task<SshCommand>[] Tasks = new Task<SshCommand>[theCommands.Length];
 
+            if(string.IsNullOrEmpty(IPAddressTextBox.Text) || string.IsNullOrEmpty(UserNameTextBox.Text) || string.IsNullOrEmpty(PasswordTextBox.Text))
+            {
+                AppendTextOutputWindow("Error: Missing Connection Credentials");
+                return new SshCommand[0];
+            }
+
             var client = new SshClient(IPAddressTextBox.Text, UserNameTextBox.Text, PasswordTextBox.Text);
 
             try
@@ -122,7 +128,7 @@ namespace MultiPlug.Windows.Desktop
 
         private void ConnectButton_Click(object sender, EventArgs e)
         {
-            var Response = SendCommand(new string[] { "systemctl is-enabled multiplug", "systemctl is-active multiplug" });
+            var Response = SendCommand(new string[] { "date", "systemctl is-enabled multiplug", "systemctl is-active multiplug" });
 
             if (Response.Any())
             {
@@ -136,9 +142,15 @@ namespace MultiPlug.Windows.Desktop
                     ShutdownButton.Enabled = true;
                     UploadButton.Text = "Upload";
                     UploadButton.Enabled = true;
+                    GetTimeButton.Text = "Display Time";
+                    GetTimeButton.Enabled = true;
+                    SetTimeButton.Text = "Set Time";
+                    SetTimeButton.Enabled = true;
                 }
 
-                if (Response[0].Result.TrimEnd().Equals("enabled", StringComparison.OrdinalIgnoreCase))
+                AppendTimeTextOutputWindow(Response[0].Result.TrimEnd());
+
+                if (Response[1].Result.TrimEnd().Equals("enabled", StringComparison.OrdinalIgnoreCase))
                 {
                     SetStartOnBootButton(true);
                 }
@@ -147,7 +159,7 @@ namespace MultiPlug.Windows.Desktop
                     SetStartOnBootButton(false);
                 }
 
-                if (Response[1].Result.TrimEnd().Equals("active", StringComparison.OrdinalIgnoreCase))
+                if (Response[2].Result.TrimEnd().Equals("active", StringComparison.OrdinalIgnoreCase))
                 {
                     SetStartStopButton(true);
                 }
@@ -155,6 +167,16 @@ namespace MultiPlug.Windows.Desktop
                 {
                     SetStartStopButton(false);
                 }
+            }
+        }
+
+        private void AppendTimeTextOutputWindow(string theDateTime)
+        {
+            AppendTextOutputWindow("Date and Time is: " + theDateTime);
+
+            if (theDateTime.EndsWith("1970") || theDateTime.EndsWith("2000")) // 2000 is what RTCs get reset to once power has been removed.
+            {
+                AppendTextOutputWindow("WARNING: The Date is incorrect which may indicate the battery needs replacing.");
             }
         }
 
@@ -358,11 +380,6 @@ namespace MultiPlug.Windows.Desktop
             }
         }
 
-        private void button2_Click(object sender, EventArgs e)
-        {
-
-        }
-
         private void NugetDownloadButton_Click(object sender, EventArgs e)
         {
             const string FileName = "multiplug.core.nupkg";
@@ -545,6 +562,23 @@ namespace MultiPlug.Windows.Desktop
             {
                 AppendTextOutputWindow("Failed. Copy Exception");
             }
+        }
+
+        private void GetTimeButton_Click(object sender, EventArgs e)
+        {
+            var Response = SendCommand(new string[] { "date" });
+            AppendTimeTextOutputWindow(Response[0].Result.TrimEnd());
+        }
+
+        private void SetTimeButton_Click(object sender, EventArgs e)
+        {
+            string CurrentTime = DateTime.Now.ToString("yyyy-MM-dd HH:mm:ss");
+
+            AppendTextOutputWindow("Setting time to: " + CurrentTime);
+
+            var Response = SendCommand(new string[] { "sudo date -s '" + CurrentTime + "'" });
+
+            AppendTextOutputWindow("Date and Time is now: " + Response[0].Result.TrimEnd());
         }
     }
 }

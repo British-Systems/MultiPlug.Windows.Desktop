@@ -42,7 +42,7 @@
             this.RebootButton = new System.Windows.Forms.Button();
             this.ShutdownButton = new System.Windows.Forms.Button();
             this.UploadButton = new System.Windows.Forms.Button();
-            this.button2 = new System.Windows.Forms.Button();
+            this.SetTimeButton = new System.Windows.Forms.Button();
             this.button3 = new System.Windows.Forms.Button();
             this.button4 = new System.Windows.Forms.Button();
             this.FileLocationTextBox = new System.Windows.Forms.TextBox();
@@ -57,7 +57,7 @@
             this.SaveButton = new System.Windows.Forms.Button();
             this.groupBox3 = new System.Windows.Forms.GroupBox();
             this.groupBox4 = new System.Windows.Forms.GroupBox();
-            this.button5 = new System.Windows.Forms.Button();
+            this.GetTimeButton = new System.Windows.Forms.Button();
             this.groupBox1.SuspendLayout();
             this.groupBox2.SuspendLayout();
             this.groupBox3.SuspendLayout();
@@ -101,7 +101,6 @@
             this.UserNameTextBox.Name = "UserNameTextBox";
             this.UserNameTextBox.Size = new System.Drawing.Size(212, 20);
             this.UserNameTextBox.TabIndex = 3;
-            this.UserNameTextBox.Text = "pi";
             // 
             // PasswordTextBox
             // 
@@ -110,7 +109,6 @@
             this.PasswordTextBox.PasswordChar = '*';
             this.PasswordTextBox.Size = new System.Drawing.Size(212, 20);
             this.PasswordTextBox.TabIndex = 4;
-            this.PasswordTextBox.Text = "raspberry";
             // 
             // label2
             // 
@@ -208,18 +206,18 @@
             this.UploadButton.UseVisualStyleBackColor = false;
             this.UploadButton.Click += new System.EventHandler(this.UploadButton_Click);
             // 
-            // button2
+            // SetTimeButton
             // 
-            this.button2.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(40)))), ((int)(((byte)(40)))), ((int)(((byte)(40)))));
-            this.button2.Enabled = false;
-            this.button2.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.button2.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(179)))), ((int)(((byte)(179)))), ((int)(((byte)(179)))));
-            this.button2.Location = new System.Drawing.Point(124, 179);
-            this.button2.Name = "button2";
-            this.button2.Size = new System.Drawing.Size(100, 50);
-            this.button2.TabIndex = 14;
-            this.button2.UseVisualStyleBackColor = false;
-            this.button2.Click += new System.EventHandler(this.button2_Click);
+            this.SetTimeButton.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(40)))), ((int)(((byte)(40)))), ((int)(((byte)(40)))));
+            this.SetTimeButton.Enabled = false;
+            this.SetTimeButton.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.SetTimeButton.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(179)))), ((int)(((byte)(179)))), ((int)(((byte)(179)))));
+            this.SetTimeButton.Location = new System.Drawing.Point(124, 179);
+            this.SetTimeButton.Name = "SetTimeButton";
+            this.SetTimeButton.Size = new System.Drawing.Size(100, 50);
+            this.SetTimeButton.TabIndex = 14;
+            this.SetTimeButton.UseVisualStyleBackColor = false;
+            this.SetTimeButton.Click += new System.EventHandler(this.SetTimeButton_Click);
             // 
             // button3
             // 
@@ -375,7 +373,7 @@
             // 
             // groupBox4
             // 
-            this.groupBox4.Controls.Add(this.button5);
+            this.groupBox4.Controls.Add(this.GetTimeButton);
             this.groupBox4.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(179)))), ((int)(((byte)(179)))), ((int)(((byte)(179)))));
             this.groupBox4.Location = new System.Drawing.Point(15, 103);
             this.groupBox4.Name = "groupBox4";
@@ -384,17 +382,18 @@
             this.groupBox4.TabStop = false;
             this.groupBox4.Text = "SSH Commands";
             // 
-            // button5
+            // GetTimeButton
             // 
-            this.button5.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(40)))), ((int)(((byte)(40)))), ((int)(((byte)(40)))));
-            this.button5.Enabled = false;
-            this.button5.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.button5.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(179)))), ((int)(((byte)(179)))), ((int)(((byte)(179)))));
-            this.button5.Location = new System.Drawing.Point(6, 75);
-            this.button5.Name = "button5";
-            this.button5.Size = new System.Drawing.Size(97, 51);
-            this.button5.TabIndex = 29;
-            this.button5.UseVisualStyleBackColor = false;
+            this.GetTimeButton.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(40)))), ((int)(((byte)(40)))), ((int)(((byte)(40)))));
+            this.GetTimeButton.Enabled = false;
+            this.GetTimeButton.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.GetTimeButton.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(179)))), ((int)(((byte)(179)))), ((int)(((byte)(179)))));
+            this.GetTimeButton.Location = new System.Drawing.Point(6, 75);
+            this.GetTimeButton.Name = "GetTimeButton";
+            this.GetTimeButton.Size = new System.Drawing.Size(97, 51);
+            this.GetTimeButton.TabIndex = 29;
+            this.GetTimeButton.UseVisualStyleBackColor = false;
+            this.GetTimeButton.Click += new System.EventHandler(this.GetTimeButton_Click);
             // 
             // MaintenanceForm
             // 
@@ -406,7 +405,7 @@
             this.Controls.Add(this.groupBox1);
             this.Controls.Add(this.button4);
             this.Controls.Add(this.button3);
-            this.Controls.Add(this.button2);
+            this.Controls.Add(this.SetTimeButton);
             this.Controls.Add(this.ShutdownButton);
             this.Controls.Add(this.RebootButton);
             this.Controls.Add(this.StartOnBootButton);
@@ -452,7 +451,7 @@
         private System.Windows.Forms.Button RebootButton;
         private System.Windows.Forms.Button ShutdownButton;
         private System.Windows.Forms.Button UploadButton;
-        private System.Windows.Forms.Button button2;
+        private System.Windows.Forms.Button SetTimeButton;
         private System.Windows.Forms.Button button3;
         private System.Windows.Forms.Button button4;
         private System.Windows.Forms.TextBox FileLocationTextBox;
@@ -467,6 +466,6 @@
         private System.Windows.Forms.Button SaveButton;
         private System.Windows.Forms.GroupBox groupBox3;
         private System.Windows.Forms.GroupBox groupBox4;
-        private System.Windows.Forms.Button button5;
+        private System.Windows.Forms.Button GetTimeButton;
     }
 }
